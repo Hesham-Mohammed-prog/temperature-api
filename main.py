@@ -33,3 +33,14 @@ def temps(name: str):
         "dates": weather["daily"]["time"],
         "max_temps": weather["daily"]["temperature_2m_max"],
     }
+
+@app.get("/cities/{name}/stats")
+def stats(name: str):
+    data = temps(name)
+    values = data["max_temps"]
+    return {
+        "city": data["city"],
+        "min": min(values),
+        "max": max(values),
+        "average": round(sum(values) / len(values), 1),
+    }
